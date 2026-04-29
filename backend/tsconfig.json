@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",         /* Modern JS output */
+    "module": "NodeNext",       /* Required for ESM in Node */
+    "moduleResolution": "NodeNext",
+    "outDir": "./dist",         /* Compiled JS folder */
+    "rootDir": "./src",         /* Source TS folder */
+    "strict": true,             /* Enable all strict type-checking */
+    "esModuleInterop": true,    /* Compatibility with CJS modules */
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*"]
+}
