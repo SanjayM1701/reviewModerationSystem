@@ -8,10 +8,14 @@ const App = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(getProduct({ page: 1, limit: 10 }));
+    dispatch(getProduct({ page: 1, limit: 14 }));
   }, [dispatch]);
 
-  return <div><CommonDataTable /></div>;
+  return (
+    <div>
+      <CommonDataTable />
+    </div>
+  );
 };
 
 export default App;

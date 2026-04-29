@@ -1,9 +1,35 @@
 import Product from "../model/productSchema.ts";
 
+function printDuplicates(s: string) {
+  s = s.split("").sort().join("");
+
+  let i = 0;
+  while (i < s.length) {
+    let count = 1;
+    let rejectScore = 1;
+
+    while (i + count < s.length && s[i] === s[i + count]) {
+      count++;
+    }
+
+    if (count > 4) {
+      rejectScore = 20;
+      console.log(["" + s[i] + "", count]);
+      return rejectScore;
+    }
+
+    i += count;
+  }
+}
+
 export const addProductRoutes = async (req: any, res: any) => {
   const data = req.body;
+
+  const reviewText = data.text;
+  const value = printDuplicates(reviewText);
+  console.log(value, "value");
   try {
-    await Product.create(data);
+    await Product.create({ ...data, riskScore: value, status: 'pending' });
     return res.status(200).json({
       message: "SuccesssFully Created the Product",
       success: true,

@@ -45,10 +45,10 @@ const AddDialog = ({
 
   const handleSubmit = () => {
     if (action === "add") {
-      dispatch(addProduct({ ...productData, status: "pending" })).then(
+      dispatch(addProduct(productData)).then(
         (res) => {
           if (res.meta.requestStatus === "fulfilled") {
-            dispatch(getProduct({ page: 1, limit: 10 }));
+            dispatch(getProduct({ page: 1, limit: 14 }));
           }
         },
       );
@@ -56,7 +56,7 @@ const AddDialog = ({
       dispatch(editProduct({ ...productData, _id: rowData._id })).then(
         (res) => {
           if (res.meta.requestStatus === "fulfilled") {
-            dispatch(getProduct({ page: 1, limit: 10 }));
+            dispatch(getProduct({ page: 1, limit: 14 }));
           }
         },
       );

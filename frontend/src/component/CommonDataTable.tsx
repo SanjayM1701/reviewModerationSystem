@@ -104,7 +104,7 @@ const CommonDataTable = () => {
       sortable: true,
     },
     {
-      field: "risk_score",
+      field: "riskScore",
       header: "Risk Score",
       sortable: true,
     },
